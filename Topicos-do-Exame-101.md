@@ -212,9 +212,114 @@ No Red Hat-bsed systems, rc.sysinit é um sistema monolitico que inicializa o sc
 
 /etc/rc.local 
 
-Not used on Debian-based systems. No Red Hat-based systems, este arquivo é um script que é chamado depois de todos os scripts init (depois de todos os sistemas daemons serem startados). Isto contém  a customização de local que afeta a inicialziação do sistema e possibilita uma alternativa para modificar outros scripts de init. 
+Not used on Debian-based systems. No Red Hat-based systems, este arquivo é um script que é chamado depois de todos os scripts init (depois de todos os sistemas daemons serem startados). Isto contém  a customização de local que afeta a inicialziação do sistema e possibilita uma alternativa para modificar outros scripts de init. Alguns adminsitradores preferem evitar a mudança no rc.sysint preferem evitar mudanças no rc.sysint porque algumas mudanças irão ser perdidas durante o upgrade.
 
-Alguns adminsitradores preferem evitar a mudança no rc.sysint 
+/etc/rc 
+
+Este arquivo é um script que é usado para mudar entre os runlevels. Isto não é oferecido no debian.
+
+O job de inicialização e de parada do sistema de serviços (também conhecido como daemons, que são pretendidos para tudo que roda no no background, como os web servers) é manuseado pelos arquivos e links simbolicos em /etc/init.d e pelas series do de diretórios de runlevels específicos chamados de /etc/rc0.d através do /etc/rc6.d. Estes são usados da seguinte forma:
+
+/etc/init.d
+
+Este diretório contém scripts de inicialização e de shutdown para cada serviço do sistema. Por exemplo, o script /etc/init.d/httpd inicia o bourne shell que possibilita formar o sanity checks antes de começar ou parar o Apache web server. 
+
+Estes scripts tem o padrão basico que forma e toma os armumentos singulares. Argumentos validos incluem palavras como start e stop. Alguns argumentos adicionais são as vezes aveito pelo script, exemples sao restart, status e as vezes reload ( para perguntar qual o serviço reler do arquivo de configuração sem sair). 
+
+Administradores podem usar os scripts diretamente para start e stop services. Por exemplo, para restart Apache, um administrador poderá emitir comandos como estes:
+
+# /etc/init.d/httpd stop
+# /etc/init.d/httpd start
+
+ou simplesmente:
+
+# /etc/init.d/httpd restart
+
+Também tem o efeito de enviar SIGHUP sinal de rodar o httpd processos, intruindo para inicializar. Sinais como o SIGUP são sobertos no capítulo 6. Se você adicionar um novo serviço através do pacote de gerenciamento  
+
+#/etc/init.d/httpd reload
+
+Isto tem o efeito de enviar o SIGHUP (sinal) pra rodar o processo httpd, instruindo para este inicializar. Sinais como o SIGHUP são convertidos no capítulo ¨. Se você tem um novo serviço através do pacote de gerenciamento de ferramentas como o rpm ou o dpkg, uma desses arquivos de inicialização podem ser instalados automaticamente para vocẽ. Em outros casos, você precisará criar um para você ou, como ultimo resort, ou colocar os comandos no rc.local file.
+
+É importante relembrar estes arquivos que são apenas shell scripts que englobam as varias opções que são aceitas de diferentes daemons do Linux. Nem todos os daemons reconhecem os argumentos das linhas de comando stop, start, etc. Mas os scripts no /etc/init.d fazem com que seja facil gerenciar os daemons que estejam rodando pela padronização dos comandos que podem usar o controle então. 
+
+Os diretorios /etc/rc0.d através do /etc/rc6.d  -  A inicialização dos scripts no /etc/rc0.d através dos /etc/rc6.d contém o link simbólico (soft) links para os scripts em /etc/init.d diretório. Estes links simbólicos poderão também ter arquivos, usando arquivos de scripts em cada um dos diretórios que poderão ser uma dor de cabeça administrativa, porque as mudanças para qualquer script de startup poderá significar a edição de multiplos arquivos. Quando o processo de init entra no runlevel N, este examina todos os links que estão associados no rcN.d diretório. A estes links podem ser dados nomes especiais que foram o KNNname e o SNNname, descrito como se segue:
+
+K e S prefixos - Estas letras padrões para Kill e start, respectivamente. Cada runlevel define um estado no qual certos serviços podem rodar outros. O prefixo S é usado para marcar os arquivos para todos os serviços que estão rodando par o runlevel. O k é usado para todos os outros serviços, que poderiam não estar rodando.
+
+NN - Sequencia de números. Esta parte do link name é de dois dígitos integer ( com um leading zero, se necessário). Isto especifica uma relativa ordem para que os serviços possam começar ou parar. A número mais baixo representa o primeiro script executado por init, e o maior número é o último. Não há regras para escolha destes números, mas isto é importante quando adiciona um novo serviço para estar certo de que isto começa depois de um outro que foi requerido e que já esteja rodando. 
+
+Se dois serviços tem um número de ordem de inicialização identico, a ordem é indeterminada mas provavelemente alfabética. 
+
+Name - por convenção, o nome do script pode ser linkado ao .init ,que não usa este nome, mas inclui uma forma de fazer manutenção fácil para humanos ler. Como um exemplo, quando o init entra para o padrão runlevel no boot time, todos os links com o K e o prefixo S in /etc/rc3.d irá executar em ordem para dar um número de sequencia (S10network, S12syslog, and so on). Links que começam com o S farão rodam um argumento único que começa com o lançamento dos respectivos serviços, e links que começam com o k irão rodar para argumentos simples  stop to stop para o respectivo serviço. Desde K veio antes de S alfabeticamente, o serviço k está parado antes do serviço S tenha começado. Depois que o últimop script foi executado, os requerimentos para runlevel 3 são satisfeitos.
+
+Configurando o Default Runlevel
+
+Para determinar o padrão runlevel no boot time lẽ-se a fonfiguração do arquivo /etc/inittab olhando para a linha que contém a palavra initdefault, que possibilitará olhar para:
+
+id:N:initdefault:
+
+No procedimento, N é uma numero valido de Runlevel, como o 3. Este número é usado para padrão runlevel para init. O script S no /etc/rcN.d (diretório) é executado para começar os serviços respectivos. Se você munda o padrão Runlevel para o seu sistema, isto irá mostrar em ordem para trocar o runlevel de padrão de texto login e o GUI loogin runlevel. Em muitos casos, nunca se muda o padrão de runlevel de 0 para 6, no seu sistema no boot para estado de uso.
+
+Determiando o seu sistema de Runlevel
+
+De tempo para tempo, você poderá estar certo de qual runlevel seu sistema esta. Por exemplo, você poderá estar logado no sistema Linux de um lugar remoto e não saber como está bootado ou mantido. Você poderá também precisar saber em qual runlevel seu sistema estava. 
+
+Para determinar esta informação, use o commando runlevel. Isto irá mostrar de forma prévia e corrente runlevel como integers, separando por espaços, o padrão de output. Se não ocorre mudança de runlevel desde que o sistema foi butado, o runlevel anterior é mostrado como letra N. Para um sistema que estava no runlevel 3 e aogra esta no run level 5, the output is:
+
+#runlevel
+3 5
+
+Mudando os runlevels como init e telinit
+
+O init ou telnit comando mmanda sinais para o processo de execução init process, instruindo para mudar um determinado runlevel. Você poderá estar logado como superuser para usar o init command. 
+
+Geralmente, você poderá usar o runlevel para mudar para as seguintes razões:
+
+1) para encerrar os sistema usando o runlevel 0
+2) Para ir para o single-user (modo) usando o runlevel 1
+3) Para rebootar o sistema no using runlevel 6
+
+
+#init
+
+Sintaxe -> init n
+
+Descrição - O commando coloca o sistema em um runlevel específico, n, wich que pode ser um integer de 1 através do 6. init também suporta S e s, que são equivalentes para o runlevel 1, e q, que chama o init to reler as configurações de arquivos, /etc/inittab
+
+Exemplos:
+
+Shut down immediately: 
+# init 0
+
+Reboot immediately:
+# init 6
+
+Go to single-user mode immediately:
+# init 1
+
+# init s
+
+telnit -> O comando telinit poderá ser usado no lugar do init.telinit como um simples link to init, e os dois poderão ser usados.
+
+System shutdown with shutdown
+
+Quando o shutdown é inicializado, todos os usuarios que estão logados no em uma sessão de terminal são notificados que o sistema esta caindo. Para adicionar further logins são bloqueados para prevenir novos usuarios entrem no sistema quando estiver ocorrendo o shut down.
+
+Sintaxe
+
+shutdown (opçoes)  time (warning_message)
+
+Descição
+
+O comando shutdown traz a queda do sistema uma forma segura. Por padrão, isto faz com este entre no single-user mode. Opções podem ser usadas para o hatl ou reboot no sistema (em vez de).
+
+O comando internamente usa o init como um argumento de runlevel apropriado para afetar a mudança de sistema. 
+
+O mandatory time argument fala para o shutdown command quando se inicia o procedimento de shutdown. Isto pode ter a forma de um dias hh:m, ou isto pode levar um +n, quando n é um número de minutos para esperar. .time pode também ser a palavra now, no caso o shutdown processa imediatamente. 
+
+Warning_message é enviada para os terminais dos usuarios para alertar que o shutdown irá tomar o lugar. Se o tempo especificado e de mais de 15 minutos, o comando espera até 15 minutos atém para fazer o shutdown desde feito o primeiro anuncio. 
+
 
 
 
