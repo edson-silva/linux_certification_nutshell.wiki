@@ -186,9 +186,36 @@ Runlevels são especificados por integers 0 a 6. Runlevel 0 e 6 não são usados
 
 Quando o Linux inicia o boot, o primeiro processo que inicia é o init. Fazendo começar outros processos. O init é responsável por coloar o sistema no runlevel padrão. Que pode ser usualmente o 2,3,ou o 5 dependendo da distribuição ou o usado em cada máquina. 
 
-Descrição do Runlevel
+É importante notar que nos runlevels, como na maioria dos linux, são completamente configurados pelos usuário. Para o propósito do LPIC, é importante saber que o padrão dos significados de cada runlevel. 
 
-0 Halt the system. Runlevel 0 é um estado de usado pelos administradores para fazer shut down no sistema rapidamente. 
+Single User Mode
+
+Runlevel 1, o single user runlevel, é a parte do sistema operacional que serve para a manutenção do sistema. Poderá servir para o single user mode, remote logins e para rede. O Single user é suado para configuração das tarefas do sistema. Uma razão para forçar o modo single-user é para corrgir problemas nos quais o filesystem foram corrompidos e o sistema não pode entrar automaticamente. 
+
+Se você quer fazer com que o boot entre diretamente no single-user-mode, você poderá especificar o boot time com as linhas de comando do kernel através do boat loader. Por um instante, the Grub boot loader permite vocẽ passar arbitrariamente parametros para o kernel no momento do boot. Para que possa mudar o padrão do runlevel, e editar a linha que na qual o boot aciona o kernel através do Grub em um menu interativo, adicionando 1 na palavra single para o final da linha para indicar o single-user mode. Esses argumentos são interpretados pelos argumentos do kernel e são passados para o init process. 
+
+Para mudar o single-user mode para um outro runlevel, você pode simplesmente alterar o runlevel mudando o comando como o init:
+
+# init 1
+
+Esta não é a forma preferida para fazer como que o sistema seja correntemente mudado para 1.
+
+Uma visão geral do diretório /etc (Tree) e os init process
+
+Para muitos, os runlevels listados não significam muito. O que importa é o que o init process faz como resultado das especificações do runlevel e que mudam os efeitos do sistema. As ações do init para cada um dos runlevels são derivadas do estilo de inicialização do sistema Unix V e são especificados em uma série de diretórios e arquivos de scripts que se encontram no /etc directory.
+
+Quando o sistema linux começa, ele roda um numero de scripts em /etc para inicializar a configuração do sistema e realiza a troca de runlevels. A inicialização dos sistemas tecnos diferem entre as distribuições do Linux. Os exemplos nesta seção são tipicamente as do Red Hat. Em outras distribuições poderá parecer ser familiar. 
+
+# /etc/rc.sysinit or /etc/init.d/rcs
+
+No Red Hat-bsed systems, rc.sysinit é um sistema monolitico que inicializa o script. O Debian rcs script faz o mesmo trabalho ao rodar pequenos scripts colocados em dois diferentes diretórios. Em cada um dos casos, os scripts são lançados pelo init no boot time. Isto gerencia algums tarefas essenciais para preparar o sistema para o uso, como a montagem de sistemas. Este script é designado para rodar antes que algum systema possa ter começado. 
+
+/etc/rc.local 
+
+Not used on Debian-based systems. No Red Hat-based systems, este arquivo é um script que é chamado depois de todos os scripts init (depois de todos os sistemas daemons serem startados). Isto contém  a customização de local que afeta a inicialziação do sistema e possibilita uma alternativa para modificar outros scripts de init. 
+
+Alguns adminsitradores preferem evitar a mudança no rc.sysint 
+
 
 
 
