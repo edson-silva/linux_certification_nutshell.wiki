@@ -318,7 +318,62 @@ O comando internamente usa o init como um argumento de runlevel apropriado para 
 
 O mandatory time argument fala para o shutdown command quando se inicia o procedimento de shutdown. Isto pode ter a forma de um dias hh:m, ou isto pode levar um +n, quando n é um número de minutos para esperar. .time pode também ser a palavra now, no caso o shutdown processa imediatamente. 
 
-Warning_message é enviada para os terminais dos usuarios para alertar que o shutdown irá tomar o lugar. Se o tempo especificado e de mais de 15 minutos, o comando espera até 15 minutos atém para fazer o shutdown desde feito o primeiro anuncio. 
+Warning_message é enviada para os terminais dos usuarios para alertar que o shutdown irá tomar o lugar. Se o tempo especificado e de mais de 15 minutos, o comando espera até 15 minutos atém para fazer o shutdown desde feito o primeiro anuncio. Aspas não são necessárias no warning_message a menos que as mensagens incluam acaracteres especiais como os * ou '.
+
+Opções Utilizadas frequentemente:
+
+-f  Fast boot. 
+
+-h Halt after shutdown
+
+-k Dont really shut down, mas envie um aviso para todos
+
+-r Reboot after shutdown
+
+-F Force o filesystem a chear no next boot
+
+
+# shutdown -r now  -> o reboot é feito de forma imediata sem avisar ninguém
+
+# shutdown -r +5 system maintenance is required
+
+# shutdown -h 23:59 -> the halt system just before midnight tonight
+
+
+Capítulo 5 - A instalação do Linux e os Pacotes de manutenção:
+
+Objetivo 1 - Design a Hard Disk Layout
+
+Parte da instalação do processo para o Linux é realizar o design do hard disk partitioning scheme. Se você usa um sistema que reside em uma partição única, este passo poderá ser muito complicado para a sua instalação. Porém, há vantagens de particionar o sistema de arquivos para multiplicar as partições em multiplos discos. 
+
+Você poderá encontrar mais detalhes sobre discos, partições, e sistemas de arquivos Linux. 
+
+Alagumas considerações sobre o Sistema:
+
+Uma varideade de fatores influenciam a escolha planejamento da escolha do disco, incluindo: 
+1) A quantidade da escolha do espaço do disco.
+2) O tamanho dos sistema.
+3) No que o sistema poder ser usado.
+4) E como os backups poderão ser utilizados.
+
+Espaço Limitado de disco:
+
+Alguns sistemas de arquivos e de partições guarda, dos dados dos usuarios para ser mantidos com o maximum de espaço livre. Quando é verificado uma quantidade física de espaço utilizado, o sistema de administração poderá ser forçado a fazer uma troca entre o numero de partições em uso e o espaço disponível de espaço. Encontrar a configuração certa depende do requerimento do sistema disponível nos recursos de sistema de arquivos.
+
+Quando o espaço em disco é limitado, vocẽ pdoerá fazer opt para reduzir o numero de partições, thereby combinando espaço livre em single contiguous pool. Por exemplo, instalando Linux no PC com apenas 1 GB para espaço disponíveis de discos que poderão ser implementados usando apenas algumas partições.
+
+/boot 
+
+50MB. A small /boot filesystem na primeira patição garante que todo o kernel esta antes de 1024-cvlinder limit older kernel and BIOS.
+
+850 MB. A large root partition holds everything on the system that is not in /boot.
+
+swap  -> 100 MB
+
+Em plataformas grandes, problemas funcionais como as estratégias de backup são requisitadas 
+
+
+
 
 
 
