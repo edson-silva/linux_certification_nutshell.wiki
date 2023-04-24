@@ -370,7 +370,47 @@ Quando o espaço em disco é limitado, vocẽ pdoerá fazer opt para reduzir o n
 
 swap  -> 100 MB
 
-Em plataformas grandes, problemas funcionais como as estratégias de backup são requisitadas 
+Em plataformas grandes, problemas funcionais como as estratégias de backup são requisição de tamalho de sistemas de arquivos podem ditar o layout de disco. Por exemplo, suponha que um servidor de arquivo possa ser construído com 100GB de arquivos executáveis para finalizar usarios via NFS. Cada sistema irá precisar de recursos para compartmentalizar varias partes da árvore de diretórios em sistemas de arquivos separados e poderão serão como estes:
+
+/boot   -> 100 MB. Keep kernel antes de 1024-cylinder limit.
+
+swap  -> 1 GB dependendo da RAM           -    500 MB Minimum
+
+/usr   -> 4 GB. - todo os executáveis no /ust são compartilhados para workstation via red-only NFS
+
+/var   -> 2 GB - Desde os arquivos de logs até uma partição própria
+
+/tmp -> 500 MB. Desde os arquivos temporários até sua própria partição, 
+
+/home -> 90 GB. Esta grande partição precisa de um grade espaço, que é oferecido para os usuarios e seus diretorios home de dados. 
+
+Ao criar servidores, muito dos sistema são geralmente colocados em media redundante, como discos espelhados. Grande sistemas, como o /home, poderá ser arquivado em forma de array usando o controle de hardware.
+
+
+Mount Point ( Ponto de Montagens)
+Antes vocẽ poderia acessar os varios sistemas de arquivos e partições criados nos dispositivos de armazenamento, incialmente deve-se lista-los no no filesystem table. Este processo se refere a montar, e a diretório que voce esta montando é chamado de mount point. Você deve criar os diretorios que você irá usar para montar e verificar se eles realmente existem. Durane o sistema de inicialização, estes diretorios e os pontos de montagem podem ser gerenciados através do /etc/fstab que contém as informações sobre os sistemas de arquivo para montar quando o sistema de boot e os diretorios são montados.
+
+Superblock
+
+Um superbloco é um bloco existente em cada sistema de arquivos que contém metadados e informação sobre os sistemas de layout. A informação contém no bloco inclusivve os tipos, tamanhos e stats que motam o sistema de arquivos. O superblocl no Linux/Unix é equivalente ao sistema Microsoft, de locação de arquivos (FAT), que contém a informação sobre os blocos que contém o diretório (topo level directory). Desde a informação sobre os sistemas de arquivos ie importante no sistema de arquivos do linux, manter redundante a cópia do superbloco que pode ser usada para realizar o restore do sistema de arquivos caso ele seja corrompido.
+
+MBR 
+O master boot record (MBR) é um pequeno programa que contém informação sobre as partições do hard disk e load o sistema operacional. Este programa é localizado no primeiro setor do hard disk e nos 512 bytes. Se este arquivo sofre algum dano, o sistema operacional não pode realizar o boot. Além disso, é importante fazer o back up do MBR, e então pode-se refazer a parte do foi danificada e copia-la se for necessário. Para fazer o backup do MBR do hard drive e armazenar uma copia para o diretório /home, deve-se usar o comando dd. Um exemplo de um comando de backup é:
+
+dd if=/dev/hda of=~/mbr.txt count=1 bs=512
+
+The preceding exemple assumes that your hard drive is /dev/hda. With this comand you are taking one copy (count=1) consisting of 512 bytes (bs=512) from /dev/hda (if=/dev/hda) and copying it to a file named mbr.txt in /*home(of=~/mbr.txt).
+
+If you need to restore the MBR, you may use the following command:
+
+dd if=~/mbr.txt of=/dev/hda count=1 bs=512
+
+Booting from USB device
+Linux may be booted from a Live USB, similar to booting form a live CD. (pág. 36)
+
+
+
+
 
 
 
