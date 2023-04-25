@@ -464,7 +464,25 @@ n map_file
 Lilo's configuration file contains options and kernel image information. Um array de opções é possibilitado. Alguns são globais, afetando o Lilo overal, porém outros são especificados para uma particular lista de imagem do kernel. Maioria das instalações báscias do linux são usadas apenas por algumas opções de configurações. 
 
 
-Lilo Locations - Durante a instalação do Lilo, pode ser colocado também no setor de boot do disco ou na partição do root. Se o sistema é definido como Linux-only system, você não precisará se preocupar sore outros boot loaders, e o LILO pode seguramente 
+Lilo Locations - Durante a instalação do Lilo, pode ser colocado também no setor de boot do disco ou na partição do root. Se o sistema é definido como Linux-only system, você não precisará se preocupar sore outros boot loaders, e o LILO pode seguramente colocar no setor de boot. Porém, se você está rodando sistema operacional você poderá colocar este boot loader no boot sector. Mulltiplo boot e multiplos sistemas operacionais estão fora do escopo da LPIC level 1.
+
+GRUB
+
+Uma forma simples de instalar o Grub e usar o grub-install script.
+
+For exemplo, para instalar o Grub é usar o script grub-install.
+
+Por exemplo, para instalar o grub no master boot record do primeiro hard drive no sistema invoke:
+
+# grub-install (hd0)
+
+Grub-install aparece no dispositivo de arquivo de mapa(/boot/grub/device.map por padrão), para determinar o mapa do BIoS drives para o dispositivo Linux. Se o arquivo não existe, ele irá mostrar ao guess que o dispositivo existe no sistema e agora eles poderão ser mapedados para o dispositivo da Bios. Se o grub install recebe incorretamente, apenas edite /boot/grub/device.map e retorne o grub install.
+
+O dispositivo de arquivo de mapa contém algum numero de linhas neste formato:
+
+(disk)  /dev/device
+
+Então, por exemplo, no sistema que o floppy e o single SCSI disk,  o arquivo
   
 
 
