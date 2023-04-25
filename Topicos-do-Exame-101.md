@@ -406,7 +406,66 @@ If you need to restore the MBR, you may use the following command:
 dd if=~/mbr.txt of=/dev/hda count=1 bs=512
 
 Booting from USB device
-Linux may be booted from a Live USB, similar to booting form a live CD. (pág. 36)
+Linux may be booted from a Live USB, similar to booting form a live CD.  Uma diferença entre bootar o USB em oposição ao CD é que a data no dispositivo de USB poderá ser modificada e armazenada dentro do sistpositivo de USB. 
+
+SWAP Space
+
+Quando você instala um linux você irá pedir para configurar o swap, ou a memória virtual, partição. Este disco especial é usado para armazenar temporariamente as partições da memoria principal que contém programas ou dados de programas que serão necessários constantemente, permitindo mais processos para executar concorrentemente. A velhas regras de linux par
+
+Lilo
+
+O Lilo é uma pequena utilidade para baixar o Linux kernel ( ou o boot sector ou outro sistema operacional) dentro da memória de inicialização. Uma programa que gera esta função é geralmente chamado de boot loader. Lilo consiste em duas partes:
+
+O boot loader:
+
+Este é o segundo estágio do programa que tem como objetivo encontrar o load do kernel. Este segundo estagio da operação porque o setor de boot do disco é tão pequeno que segura todo o programa de boot loader. O código é localizado no setor de boot e é compacto porque apenas a função de lançamento do segundo estágio reside no MBR ou a primeira partição do boot do hard disk. Este é o código que começa no tempo do boot pelo sistema BIOS. Ele é localizado na plataforma, no segundo estágio. O primeiro estágio reside no MBR ou na partição do hard disk. Este é o código que começa no tempo do boot loader e que reside em qualquer lugar no disco. O segundo estágio oferece ao usuário um prompt que permite o boot-time e a imagem do kernel selecionando opções, encontrando o kernel, que é carregado na memória.
+
+Os comandos do Lilo
+
+Também chamado de instalador de mapa, os comandos do lilo são usados para instalar e configurar o lilo boot loader. O comando lê a configuração do arquivo que descreve onde são encontradas as imagens do kernel, video information, o padrão do disco do boot. Isto codificada esta informação ao longo do disco físico e escreve os arquivos para que seja usado o boot loader.
+
+
+O boot loader
+
+O prompt lilo é designado para permitir você selecionar multiplos kernels ou sistemas operacionais que são instalados no computador e passam parametros para o kernel quandos estes são carregados. Pressionando a tecla Key at the Lilo prompt yields a lista de kernel permitem a imagem. Uma das imagens listadas irão estar padronizadad:
+
+LILO: <TAB>
+linux*    linux_586_smp  experimental
+
+Abaixo de qualquer circunstâncias, você não irá precisar selecionar o kernel como boot time porque o Lilo não irá bootar o kernel  configurado como padrão durante o processo de instalação. Como sempre, se você criar um kerenl, have special hardware issues, or are operating your system in a dual-boot configuration, you may need to use some of Lilos options to load the kerenl ou o sistema operacional que você deseja.
+
+The LiLo map installer and is configuration file
+
+Antes que qualquer sequencia de boot você pode completar do seu hard disk, o boot loader e as informações deverá ser instalada pelo Lilo map utility. O comando Lilo escreve a porção que Lilo que reside no MBR, customizando para um sistema particular. Seu programa de instalação cra um MBR correto, mas você terá de repetir o comando manualmente se você construir um novo kernel por você mesmo. 
+
+Lilo
+
+Syntax
+
+Lilo (options)
+
+O lilo map instalado lê a configuração do arquivo e escreve o mapa do arquivo, que contém informação que é necessária para o boot loader para localizar a platadorma do Lixux Kernels ou outro sistema operacional.
+
+Opções usadas frequentemente:
+
+C config_file
+       Read the config_file instead of the default /etc/lilo.conf
+
+n map_file 
+       Write map_file in place of the default as specified in the fonfiguration file
+
+-q 
+       Query the current configuration
+
+-v     Increase verbosity
+
+
+
+Lilo's configuration file contains options and kernel image information. Um array de opções é possibilitado. Alguns são globais, afetando o Lilo overal, porém outros são especificados para uma particular lista de imagem do kernel. Maioria das instalações báscias do linux são usadas apenas por algumas opções de configurações. 
+
+
+Lilo Locations - Durante a instalação do Lilo, pode ser colocado também no setor de boot do disco ou na partição do root. Se o sistema é definido como Linux-only system, você não precisará se preocupar sore outros boot loaders, e o LILO pode seguramente 
+  
 
 
 
